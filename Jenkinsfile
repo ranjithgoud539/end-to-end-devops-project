@@ -2,6 +2,7 @@ pipeline {
     agent any
 
     stages {
+
         stage('Checkout') {
             steps {
                 checkout scm
@@ -16,21 +17,23 @@ pipeline {
         }
 
         stage('Docker Build') {
-    steps {
-        bat '"C:\\Users\\ranji\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" build -t end-to-end-devops-app:v3 .'
-    }
-}
+            steps {
+                bat '"C:\\Users\\ranji\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" build -t end-to-end-devops-app:v3 .'
+            }
+        }
 
-stage('Docker Run') {
-    steps {
-        bat '"C:\\Users\\ranji\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" run --rm end-to-end-devops-app:v3'
+        stage('Docker Run') {
+            steps {
+                bat '"C:\\Users\\ranji\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" run --rm end-to-end-devops-app:v3'
+            }
+        }
     }
-}
 
     post {
         success {
             echo 'CI/CD PIPELINE SUCCESS!'
         }
+
         failure {
             echo 'PIPELINE FAILED - Check Console Output'
         }
